@@ -1,5 +1,6 @@
 ---
 name: learning-path-creator
+disable-model-invocation: true
 description: Create comprehensive, research-grounded self-study curriculums for any topic — from technical subjects (programming languages, frameworks, sciences) to humanities (history, philosophy, literature) to skills (cooking, writing, design). Use this skill whenever a user wants a learning path, study plan, curriculum, roadmap, syllabus, or self-study guide for any topic, even if they don't use those exact words. Trigger phrases include "help me learn X," "create a curriculum for X," "I want to study X," "where do I start with X," "give me a roadmap for X," or any request to structure self-directed learning. Use this even when the user only loosely implies wanting structure for their learning.
 ---
 
