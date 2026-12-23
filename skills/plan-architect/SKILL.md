@@ -31,6 +31,8 @@ If the outcome, success or scope is still open, use the `define` skill first. If
 
 Save it as `./plans/NNN-short-name.md`, using the next free number.
 
+**Don't commit a plan until the user has reviewed it locally.** Save it uncommitted where they can open it, give the full path, and wait for them to say they've reviewed it. Until then, don't commit it, push it or open a pull request. The same goes for changes to what an existing plan asks for.
+
 ```markdown
 ---
 id: short-name
@@ -101,4 +103,4 @@ Set `**Requires review:** true` on steps that touch security, permissions, data 
 
 ## 4. Check it, then hand over
 
-Reread it as a newcomer. Every part of the goal needs a step, and every step needs proof. Cut what the executor would work out alone. Then give the user the path, the steps in one line each, the review steps and any `UNVERIFIED` items, and ask what to change. If any step is hard to undo, offer a `skeptic` review first. Don't start building.
+Reread it as a newcomer. Every part of the goal needs a step, and every step needs proof. Cut what the executor would work out alone. Then give the user the path, the steps in one line each, the review steps and any `UNVERIFIED` items, and ask them to review the file and say what to change. Leave it uncommitted until they have. If any step is hard to undo, offer a `skeptic` review first. Don't start building.
