@@ -18,16 +18,17 @@ Then read two or three similar interfaces in the same project. **Follow their na
 Before the code, show:
 
 - the inputs, with types, limits and what's optional
+- **where the caller gets each input.** If it needs an ID, find the call that gives that ID to this caller. If none does, the interface can't be used.
 - the output, with an example
 - each error, and what the caller should do about it
 - who may call it, and what they can see
-- whether it's safe to call twice
+- what a second identical call does, including deleting something already gone
 
 Get the user's agreement if anything outside this repository will depend on it.
 
 ## 3. Check the design
 
-- **Errors:** one shape everywhere, with a message for people and a fixed code that programs can test. If the project's shape has no code, keep the shape and add one beside the message. Don't reveal internals. An unknown address must fail, not return the home page with a 200.
+- **Errors:** one shape everywhere, with a message for people and a fixed code that programs can test. If the project's errors have no code, follow the project, and suggest adding one everywhere instead of only here. Don't reveal internals: try a duplicate, an unknown ID and a bad value, and read what comes back. An unknown address must fail, not return the home page with a 200.
 - **Input:** check it once, where it enters, and refuse what you don't understand instead of guessing. Treat replies from other services as untrusted too.
 - **Output:** return only what callers need. Anything visible, including order and wording, will be relied on. List fields by name, so a new database column doesn't become public by accident.
 - **Lists:** set a maximum size and a fixed order, unless the list can't grow. If rows are added while people page through, continue from the last item, because page numbers repeat or skip rows.
@@ -56,5 +57,7 @@ Breaking: removing or renaming anything, changing a type or meaning, a new requi
 For a breaking change, add the new form beside the old one, move the callers, then follow the `migrate` skill to retire the old one. Avoid keeping two versions for good.
 
 ## 6. Prove it
+
+For a plan with no code yet, walk each caller through it from start to finish, using only what earlier calls gave them. Check it against the existing routes too, because one can hide another.
 
 Test the contract from the caller's side: a good call, each error, someone without permission, too much data and a repeated call. If the project generates its types or schema, regenerate and compare them.

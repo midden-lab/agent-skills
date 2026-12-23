@@ -9,14 +9,15 @@ Measure, change one thing, then measure again. Most guesses about what is slow a
 
 ## 1. Agree what "fast enough" means
 
-Ask what feels slow, to whom, and what would be good enough. If nobody is affected and no limit is being reached, say so and stop.
+Ask what feels slow, to whom, and what would be good enough. If nobody is affected and no limit is being reached, say so and stop, unless they only want a baseline.
 
-With no other target, aim for these on a web page, for three visits out of four: main content within 2.5 seconds, a response to a tap within 200 ms, and layout shift under 0.1.
+For an API or a job, use the target the user gives, or report numbers without a verdict. For a web page with no other target, aim for these, for three visits out of four: main content within 2.5 seconds, a response to a tap within 200 ms, and layout shift under 0.1.
 
 ## 2. Measure
 
-- Measure what the user waits for, with realistic data and a realistic device or network. A fast laptop with ten rows shows nothing.
+- Measure what the user waits for, with realistic data and a realistic device or network. A fast laptop with ten rows shows nothing. When comparing sizes, give each its own database, because other people's rows slow the small case too.
 - Repeat it, and note the middle value and the spread. Record the exact command, so you can run it again the same way.
+- Note what differs from the live system, such as hardware, emulation, connection reuse or compression.
 - Treat the first run separately, because later ones may use a cache.
 - Don't load-test a live system without asking.
 

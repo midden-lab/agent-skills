@@ -21,7 +21,7 @@ If the repository has a release runbook, follow it, and use this to find what it
 
 ## 2. Check that it's ready
 
-Each check needs evidence from the exact code that will go live. A pass on another commit, or a check that was skipped or never ran, is not a pass. Neither is a green pull request that has fallen behind its target branch: update it and let the checks run again.
+Each check needs evidence from the exact code that will go live. A pass on another commit, or a check that was skipped or never ran, is not a pass. Neither is a green pull request that has fallen behind its target branch: update it and let the checks run again. When checks are skipped for some changes, such as docs, a quick commit can carry an earlier one live before that one's checks finish, so check every commit since the running version.
 
 - Tests, build and review are done, including the slow tests that only run at this stage.
 - New settings and secrets exist in the target environment. Check their names and never print their values.

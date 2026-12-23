@@ -52,11 +52,12 @@ Only the user can accept a decision. Until they do, mark it `proposed`. Record o
 
 Dates only tell you where to look. A doc edited yesterday can still have a wrong line, and an old one can be right.
 
-1. List the claims that can be checked: commands, paths, versions, settings, defaults, counts, addresses.
-2. Check each one against the code or by running it. Don't run commands that deploy, delete or cost money.
-3. Start with docs whose code changed after them, and with instructions people follow under pressure, such as recovery steps.
+1. List the claims that can be checked: commands, paths, versions, settings, defaults, counts, addresses. Include comments that describe how something works, such as the header of a workflow file.
+2. Check each one against the code or by running it. Don't run commands that deploy, delete, cost money, change the user's setup or start background work.
+3. Walk through the task as the reader. List what they need that the doc never says, such as a missing setting or how to tell that it worked.
+4. Start with docs whose code changed after them, and with instructions people follow under pressure, such as recovery steps.
 
-Report each wrong claim with its line, what is true now, and how you know. List what you couldn't check. If the same kind of mistake keeps returning, suggest an automatic check.
+Report each gap, and each wrong claim with its line, what is true now, and how you know. List what you couldn't check. If the same kind of mistake keeps returning, suggest an automatic check.
 
 ## Write it
 

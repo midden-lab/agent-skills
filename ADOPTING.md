@@ -9,7 +9,7 @@ How to fold someone else's skill into this set. Improve this file each time it m
 5. **Write it short, in our words.** Keep a rule only if it would change what Claude does. Details that few tasks need go in `references/`.
 6. **Audit it** with the `skeptic` skill, including the fresh reviewer.
 7. **Connect it** by name from the skills that need it. Update the README and credits, and link it.
-8. **Use it on real work** soon after, and fix what goes wrong.
+8. **Use it on real work** soon after, and fix what goes wrong. Best of all, have a session that didn't write it follow it, without being told what you expect, and ask it to quote every line that was unclear or wrong.
 
 ## Extra questions for a skill
 
@@ -28,3 +28,4 @@ Run the `skeptic` skill on the draft, and also ask:
 - `launch`: most of the source was checklists for large teams, so our own runbooks shaped it. Trying it on a real pull request showed that green checks can belong to a commit far behind the target branch.
 - `docs`: the source calls a doc current if it was edited after its code. On a real project, a doc that passed still named the wrong Node version, so ours checks the claims and uses dates only to pick where to look.
 - `observability`, `api-design`, `performance`: the sources are long and mostly suit larger systems. Ours start from who would notice, who calls it and who is waiting. A second reviewer found that our first rule for stuck repeat keys could have caused the double charge it was meant to prevent.
+- All four again, followed by a session that didn't write them: `api-design` never asked where the caller gets each input, which became its top finding; `docs` checked what was written but not what was missing; and testing on a copy, as `observability` told it to, reached a real website.

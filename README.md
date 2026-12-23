@@ -157,7 +157,7 @@ The skills are linked, not copied, so an edit here takes effect in every project
 
 ## Status
 
-This set is new. `security`, `skeptic` and `launch` were each tried once on real code, a plan or a live site. `api-design`, `docs`, `observability` and `performance` were written after probing a real project, but the finished skills haven't been followed on any work. The database rules in `migrate` and `performance` were tested on throwaway databases. The current versions of the others haven't been used on real work yet, and neither has the whole flow from start to finish. Whether each skill starts by itself at the right moment hasn't been tested, so call them by name when it matters.
+This set is new. `security`, `skeptic` and `launch` were each tried once on real code, a plan or a live site. `api-design`, `docs`, `observability` and `performance` were each followed once, for review only, by a session that didn't write them, and corrected from its feedback. The database rules in `migrate` and `performance` were tested on throwaway databases. The current versions of the others haven't been used on real work yet, and neither has the whole flow from start to finish. Whether each skill starts by itself at the right moment hasn't been tested, so call them by name when it matters.
 
 ## Changing a skill
 
