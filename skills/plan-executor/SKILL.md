@@ -31,6 +31,8 @@ If the step has `**Requires review:** true`, show its title, instructions and cr
 
 **If the plan is wrong or doesn't match the code, stop and ask.** Offer to follow it as written, apply your suggested change, or revise the plan. Don't quietly fix it. Treat a missing dependency, or a cause outside the step, the same way.
 
+If the step deploys, or merges something that deploys, follow the `launch` skill before doing it. **Run remaining** isn't a go-ahead to deploy.
+
 ## 4. Prove it
 
 - Run the command, or look at the result, that proves each criterion. "Should work" isn't evidence.
@@ -50,6 +52,6 @@ Apart from this, don't edit the plan. What it asks for is the user's decision.
 
 ## 6. Report and continue
 
-Say what changed, the evidence, anything surprising, and what you noticed but didn't touch. Then ask: **Continue** with the next open step (name it, and say if it has a review gate), **Run remaining**, or **Pause here**. When the plan is finished, report that and ask before starting another. If a step deploys, or merges something that deploys, follow the `launch` skill for it.
+Say what changed, the evidence, anything surprising, and what you noticed but didn't touch. Then ask: **Continue** with the next open step (name it, and say if it has a review gate), **Run remaining**, or **Pause here**. When the plan is finished, report that and ask before starting another.
 
 **Run remaining** is standing approval for this plan only. It skips the question between steps, but never review gates, blockers or conflicts with the plan.

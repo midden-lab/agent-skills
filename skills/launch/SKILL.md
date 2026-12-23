@@ -9,6 +9,8 @@ A green pipeline says the deploy ran. It doesn't say the right version is runnin
 
 **Going live needs the user's word.** "Check whether we're ready" isn't a go-ahead. "Merge it if everything passes" is, for exactly those checks: if one fails or can't be run, stop and ask.
 
+For a small change that is easy to undo, or a staging deploy, keep it short: check the exact code, know the way back, then confirm that the right version is running and the main things work.
+
 If the repository has a release runbook, follow it, and use this to find what it misses.
 
 ## 1. Know what this release does
