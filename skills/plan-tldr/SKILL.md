@@ -32,7 +32,7 @@ One headline line, then up to three tables, in this order. Skip an empty table.
 | Section | Which plans |
 |---|---|
 | `### 🔨 In motion` | in progress, or ready to start |
-| `### 🔒 Waiting on a gate` | a banner or note says it waits on something; name the gate in one line under the heading |
+| `### 🔒 Waiting on a gate` | `blocked`, or a banner or note says it waits on something; name the gate in one line under the heading |
 | `### 💤 Parked` | `shelved` |
 
 Columns:
@@ -41,7 +41,7 @@ Columns:
 |---|---|---|---|---|
 | 🟢 | **049** | Tidy the docs | `▰▰▱▱▱▱▱▱▱▱` 2/8 | Steps 2–5, 7, 8 |
 
-- Icons: 🟢 in progress · ⏸️ paused · ⚪ not started · 💤 shelved.
+- Icons: 🟢 in progress · 🔒 blocked · ⏸️ paused · ⚪ not started · 💤 shelved.
 - "What" is at most six plain words, not the full title.
 - "Left" is step numbers plus, at most, a few words.
 - A plan with a `branch` gets "(branch only)" after its name.
