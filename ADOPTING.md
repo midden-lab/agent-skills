@@ -25,3 +25,4 @@ Run the `skeptic` skill on the draft, and also ask:
 - `security`: trying it on real code found a gap that the source didn't cover.
 - `migrate`: tests showed that even adding an optional column can block every read, and that a Django column with `default=` breaks the previous version's inserts. Our own audit found a check that could never pass. A second reviewer then found that rerunning the copy late destroys data, that merging the stages defeats them, and that we had misquoted the source.
 - `skeptic`: past reviews in our own sessions were a better source than the outside skill. Trying it on a real plan step found three defects, and doubting the first result corrected one of them.
+- `launch`: most of the source was checklists for large teams, so our own runbooks shaped it. Trying it on a real pull request showed that green checks can belong to a commit far behind the target branch.

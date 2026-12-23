@@ -50,6 +50,6 @@ Apart from this, don't edit the plan. What it asks for is the user's decision.
 
 ## 6. Report and continue
 
-Say what changed, the evidence, anything surprising, and what you noticed but didn't touch. Then ask: **Continue** with the next open step (name it, and say if it has a review gate), **Run remaining**, or **Pause here**. When the plan is finished, report that and ask before starting another.
+Say what changed, the evidence, anything surprising, and what you noticed but didn't touch. Then ask: **Continue** with the next open step (name it, and say if it has a review gate), **Run remaining**, or **Pause here**. When the plan is finished, report that and ask before starting another. If a step deploys, or merges something that deploys, follow the `launch` skill for it.
 
 **Run remaining** is standing approval for this plan only. It skips the question between steps, but never review gates, blockers or conflicts with the plan.
