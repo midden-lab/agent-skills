@@ -21,7 +21,10 @@ If the outcome, success or scope is still open, use the `define` skill first. If
 - **Bring in specialists,** and put their results in the steps:
   - `security` (Design part) for login, permissions, untrusted input, secrets, personal data, new dependencies, file deletion or an LLM
   - `migrate` for changing stored data, or removing something that may be in use
-- **Settle technical choices.** Decide the small ones yourself. Ask about ones that are expensive to reverse, giving your recommendation. Record each in a page or less: context, decision, rejected alternatives, consequences. Use the repository's location, or `docs/adr/NNNN-short-title.md`. A changed decision gets a new record.
+  - `api-design` for an interface that other code will depend on
+  - `observability` for a background job, a call to another service, or anything that could fail unnoticed
+  - `performance` when the goal is speed; measure before planning the fix
+- **Settle technical choices.** Decide the small ones yourself. Ask about ones that are expensive to reverse, giving your recommendation. Record those with the `docs` skill.
 - **Read `QUALITY.md`** if there is one, and don't repeat its checks. If there isn't, name the checks once in Notes and mention `/quality-bar`.
 
 ## 3. Write the plan

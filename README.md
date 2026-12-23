@@ -11,8 +11,9 @@ Coding agents tend to take the shortest path. They guess at unclear requests, sk
  │ on what │     │  the spec │    │ at a time │    │  review   │    │ no-go     │
  └─────────┘     └───────────┘    └───────────┘    └───────────┘    └───────────┘
    define        plan-architect   plan-executor      skeptic           launch
-                 security         test-first         security
-                 migrate          debug              QUALITY.md
+                 api-design       test-first         security          observability
+                 security         debug              performance
+                 migrate          docs               QUALITY.md
 ```
 
 ## How this is spec-driven
@@ -30,7 +31,7 @@ The spec comes before the code, and the code is checked against it. Here the spe
 
 If the plan and the code disagree, work stops and you decide. The agent doesn't quietly change the plan to match what it built.
 
-A change that fits in one step doesn't need a plan. `test-first`, `debug`, `security`, `migrate`, `skeptic` and `launch` all work without one.
+A change that fits in one step doesn't need a plan. Every skill except `plan-executor` and `plan-tldr` also works without one.
 
 ## Using them
 
@@ -67,6 +68,7 @@ Type `/` and the skill's name, or describe the work and let Claude choose. Namin
 | Skill | What it does | Use it when |
 |---|---|---|
 | [plan-architect](skills/plan-architect/SKILL.md) | Writes the plan and brings in specialist skills | The work needs more than one step |
+| [api-design](skills/api-design/SKILL.md) | Designs an interface that's hard to misuse and doesn't break its callers | Other code will depend on it |
 | [migrate](skills/migrate/SKILL.md) | Changes stored data or retires something without breaking the running version | A column, table, endpoint or service changes or goes away |
 | [plan-tldr](skills/plan-tldr/SKILL.md) | Shows unfinished plans and what's left | You want to know where things stand |
 
@@ -77,6 +79,7 @@ Type `/` and the skill's name, or describe the work and let Claude choose. Namin
 | [plan-executor](skills/plan-executor/SKILL.md) | Builds one step at a time, proves it and records it | A plan is ready |
 | [test-first](skills/test-first/SKILL.md) | Writes a failing test before the code | Behavior changes |
 | [debug](skills/debug/SKILL.md) | Finds the cause before fixing anything | Something fails or stops working |
+| [docs](skills/docs/SKILL.md) | Records decisions, and checks docs against the code | A choice is expensive to reverse, or docs may be wrong |
 
 ### Prove
 
@@ -84,12 +87,14 @@ Type `/` and the skill's name, or describe the work and let Claude choose. Namin
 |---|---|---|
 | [skeptic](skills/skeptic/SKILL.md) | Tries to prove a plan, change or report wrong | You're about to rely on it, or it's hard to undo |
 | [security](skills/security/SKILL.md) | Finds how a design or code could be attacked | It involves sign-in, permissions, uploads, secrets or personal data |
+| [performance](skills/performance/SKILL.md) | Measures, changes one thing, and keeps only what helps | Something is slow, or has a speed target |
 
 ### Launch
 
 | Skill | What it does | Use it when |
 |---|---|---|
 | [launch](skills/launch/SKILL.md) | Gives a go or no-go, plans the way back, then checks the live result | Something is about to deploy, or just did |
+| [observability](skills/observability/SKILL.md) | Makes failures easy to notice and explain | Nobody would know if it broke |
 
 ### Learning, separate from the flow
 
@@ -107,9 +112,11 @@ Type `/` and the skill's name, or describe the work and let Claude choose. Namin
 ```
 define ──▶ plan-architect ──▶ plan-executor ──▶ launch
                 │                  │
-                ├─ security        ├─ test-first, debug
-                ├─ migrate         ├─ skeptic, security (review steps)
-                └─ skeptic         └─ QUALITY.md (from quality-bar)
+                ├─ api-design      ├─ test-first, debug, docs         │
+                ├─ security        ├─ skeptic, security (review steps) └─ observability
+                ├─ migrate         └─ QUALITY.md (from quality-bar)
+                ├─ observability, performance
+                └─ docs (decisions), skeptic
 ```
 
 Something becomes its own skill when only some plans need it and it's useful without a plan. That keeps the two coordinators short.
@@ -148,7 +155,7 @@ The skills are linked, not copied, so an edit here takes effect in every project
 
 ## Status
 
-This set is new. `security`, `skeptic` and `launch` were each tried once on real code, a plan or a live site, and the database rules in `migrate` were tested on throwaway databases. The current versions of the others haven't been used on real work yet, and neither has the whole flow from start to finish. Whether each skill starts by itself at the right moment hasn't been tested, so call them by name when it matters.
+This set is new. `security`, `skeptic` and `launch` were each tried once on real code, a plan or a live site. The checks behind `api-design`, `docs`, `observability` and `performance` were tried on a real project, and the database rules in `migrate` and `performance` on throwaway databases. The current versions of the others haven't been used on real work yet, and neither has the whole flow from start to finish. Whether each skill starts by itself at the right moment hasn't been tested, so call them by name when it matters.
 
 ## Changing a skill
 
@@ -156,4 +163,4 @@ Keep it specific, checkable and short. Try it on real work, run `/skeptic` on it
 
 ## Credits
 
-`define`, `test-first`, `debug`, `security`, `migrate`, `skeptic`, `launch`, `quality-bar` and parts of `plan-architect` and `plan-executor` adapt ideas from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT, © 2025 Addy Osmani). This README follows the shape of that project's.
+`define`, `test-first`, `debug`, `security`, `migrate`, `skeptic`, `launch`, `api-design`, `docs`, `observability`, `performance`, `quality-bar` and parts of `plan-architect` and `plan-executor` adapt ideas from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT, © 2025 Addy Osmani). This README follows the shape of that project's.

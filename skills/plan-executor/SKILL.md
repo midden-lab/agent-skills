@@ -25,7 +25,7 @@ If the step has `**Requires review:** true`, show its title, instructions and cr
 
 - Change only the files the step lists, plus tests it needs. Read them first.
 - Check any `UNVERIFIED` claim before relying on it.
-- Use the `test-first` skill when behavior changes, and the `debug` skill when something breaks.
+- Use the `test-first` skill when behavior changes, the `debug` skill when something breaks, and the `docs` skill when the change makes existing docs wrong.
 - Write the simplest thing that meets the criteria. In a large step, get one piece working before the next.
 - Leave unrelated problems alone, and list them as "Noticed, not touched".
 

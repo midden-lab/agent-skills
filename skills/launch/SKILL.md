@@ -26,7 +26,7 @@ Each check needs evidence from the exact code that will go live. A pass on anoth
 - Tests, build and review are done, including the slow tests that only run at this stage.
 - New settings and secrets exist in the target environment. Check their names and never print their values.
 - A backup finished recently, there is a copy off the server, and a restore has been tried.
-- Someone would find out if it broke. Say how: an alert, a log or a person looking.
+- Someone would find out if it broke. Say how: an alert, or a person who will look. If nothing would, use the `observability` skill.
 
 ## 3. Plan the way back
 
