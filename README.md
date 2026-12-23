@@ -1,41 +1,159 @@
-# claude-skills
+# Claude Skills
 
-Personal Claude Code skills used across all projects. Each folder in `skills/` is linked into `~/.claude/skills/`, so an edit here takes effect everywhere.
+**A small set of Claude Code skills for spec-driven development: agree what to build, write it down, build it in small steps, and prove each one.**
+
+Coding agents tend to take the shortest path. They guess at unclear requests, skip the plan, and call work finished without checking it. These skills slow down the few moments where a mistake is expensive, and stay out of the way otherwise.
+
+```
+   DEFINE            PLAN             BUILD            PROVE            LAUNCH
+ ┌─────────┐     ┌───────────┐    ┌───────────┐    ┌───────────┐    ┌───────────┐
+ │  Agree  │ ──▶ │   Write   │ ─▶ │ One step  │ ─▶ │ Evidence, │ ─▶ │ Go or     │
+ │ on what │     │  the spec │    │ at a time │    │  review   │    │ no-go     │
+ └─────────┘     └───────────┘    └───────────┘    └───────────┘    └───────────┘
+   define        plan-architect   plan-executor      skeptic           launch
+                 security         test-first         security
+                 migrate          debug              QUALITY.md
+```
+
+## How this is spec-driven
+
+The spec comes before the code, and the code is checked against it. Here the spec is one short plan file in the project's `plans/` folder, not a separate requirements document.
+
+| Part of the spec | Where it's written | How it's used |
+|---|---|---|
+| What will be different, and for whom | **Goal** | agreed with you before any planning |
+| How we'll know it worked | **Success** | checked before the plan is marked complete |
+| What we're not building | **Out of scope** | keeps the work from growing |
+| What each step must do | **Acceptance criteria** | ticked only with evidence, such as a passing test |
+| Where a person must decide | **Requires review** | work stops there every time |
+| The standard for every change | `QUALITY.md` | written once per project, so plans don't repeat it |
+
+If the plan and the code disagree, work stops and you decide. The agent doesn't quietly change the plan to match what it built.
+
+A change that fits in one step doesn't need a plan. `test-first`, `debug`, `security`, `migrate`, `skeptic` and `launch` all work without one.
+
+## Using them
+
+Type `/` and the skill's name, or describe the work and let Claude choose. Naming the skill is more reliable.
+
+| What you're doing | Skill | Main idea |
+|---|---|---|
+| Deciding what to build | `/define` | One question at a time, until you agree |
+| Planning it | `/plan-architect` | Short plans, with the riskiest part first |
+| Building it | `/plan-executor` | One step at a time, each one proved |
+| Checking progress | `/plan-tldr` | Every unfinished plan on one screen |
+| Checking a plan or a claim | `/skeptic` | Assume it's wrong and look for where |
+| Going live | `/launch` | A green pipeline isn't proof |
+
+### An example
+
+1. **`/define` let people share a saved place with a friend.** Claude asks who it's for and what happens when a friendship ends, then restates the goal and waits for your yes.
+2. **`/plan-architect`** writes `plans/012-share-places.md`. It calls on `security` for the permissions and `migrate` for the new table, and marks those steps for review.
+3. **`/skeptic review the plan`** checks its claims against the code. It reports blockers first and changes nothing.
+4. **`/plan-executor`** builds step 1 with a failing test first, records the evidence, and asks before going on. At a review step it stops for you.
+5. **`/launch`** checks the exact code going live and how to undo it. After the deploy, it checks that sharing really works.
+
+## The skills
+
+### Define
+
+| Skill | What it does | Use it when |
+|---|---|---|
+| [define](skills/define/SKILL.md) | Agrees the outcome, limits and what's out of scope | A request leaves the important parts open |
+| [quality-bar](skills/quality-bar/SKILL.md)* | Writes a project's `QUALITY.md` from checks that really run | A project has no written standard |
+
+### Plan
+
+| Skill | What it does | Use it when |
+|---|---|---|
+| [plan-architect](skills/plan-architect/SKILL.md) | Writes the plan and brings in specialist skills | The work needs more than one step |
+| [migrate](skills/migrate/SKILL.md) | Changes stored data or retires something without breaking the running version | A column, table, endpoint or service changes or goes away |
+| [plan-tldr](skills/plan-tldr/SKILL.md) | Shows unfinished plans and what's left | You want to know where things stand |
+
+### Build
+
+| Skill | What it does | Use it when |
+|---|---|---|
+| [plan-executor](skills/plan-executor/SKILL.md) | Builds one step at a time, proves it and records it | A plan is ready |
+| [test-first](skills/test-first/SKILL.md) | Writes a failing test before the code | Behavior changes |
+| [debug](skills/debug/SKILL.md) | Finds the cause before fixing anything | Something fails or stops working |
+
+### Prove
+
+| Skill | What it does | Use it when |
+|---|---|---|
+| [skeptic](skills/skeptic/SKILL.md) | Tries to prove a plan, change or report wrong | You're about to rely on it, or it's hard to undo |
+| [security](skills/security/SKILL.md) | Finds how a design or code could be attacked | It involves sign-in, permissions, uploads, secrets or personal data |
+
+### Launch
+
+| Skill | What it does | Use it when |
+|---|---|---|
+| [launch](skills/launch/SKILL.md) | Gives a go or no-go, plans the way back, then checks the live result | Something is about to deploy, or just did |
+
+### Learning, separate from the flow
+
+| Skill | What it does | Use it when |
+|---|---|---|
+| [code-mentor](skills/code-mentor/SKILL.md)* | Teaches while you write all the code | You want to learn by building |
+| [learning-path-creator](skills/learning-path-creator/SKILL.md)* | Builds a researched study plan | You want to study a topic |
+
+\* Runs only when you call it by name.
 
 ## How they fit together
 
-    define -> plan-architect -> plan-executor -> plan-tldr (progress)
-                      |           |-> test-first, debug (also work without a plan)
-                      |-----------|-> security (design in plans, review of steps, or alone)
-                      |-----------|-> skeptic (try to prove it wrong, also alone)
-                      |-> migrate (data changes and retiring things, also alone)
-                                  |-> QUALITY.md, written by quality-bar
-                                  |-> launch (go or no-go, then proof it worked)
+`plan-architect` and `plan-executor` coordinate. The others do one job each, and are called when that job comes up:
 
-| Skill | Job | Starts |
-|---|---|---|
-| `define` | agree what to build and what's out of scope | automatically or by name |
-| `plan-architect` | write a short plan | automatically or by name |
-| `plan-executor` | build one step at a time and prove it | automatically or by name |
-| `plan-tldr` | show unfinished plans | automatically or by name |
-| `test-first` | failing test before code | automatically or by name |
-| `debug` | find the cause before fixing | automatically or by name |
-| `security` | find how a design or code could be attacked | automatically or by name |
-| `migrate` | change stored data or retire something safely | automatically or by name |
-| `skeptic` | try to prove a plan, change or claim wrong | automatically or by name |
-| `launch` | decide if a release is ready, and prove it worked | automatically or by name |
-| `quality-bar` | write a repository's `QUALITY.md` | by name only |
-| `code-mentor` | teach while you write the code | by name only |
-| `learning-path-creator` | build a study curriculum | by name only |
+```
+define ──▶ plan-architect ──▶ plan-executor ──▶ launch
+                │                  │
+                ├─ security        ├─ test-first, debug
+                ├─ migrate         ├─ skeptic, security (review steps)
+                └─ skeptic         └─ QUALITY.md (from quality-bar)
+```
+
+Something becomes its own skill when only some plans need it and it's useful without a plan. That keeps the two coordinators short.
+
+## What the skills have in common
+
+- **Evidence, not confidence.** "Should work" doesn't count. A test, a command's output or a look at the result does.
+- **You make the decisions that are hard to undo.** Approval to keep going never covers a review step or a deploy.
+- **Short on purpose.** A rule stays only if it changes what Claude does. Details that few tasks need are in `references/` and load only when needed.
+- **The project's own rules win.** If a repository has its own plan conventions or release runbook, the skills follow it.
 
 ## Install
 
-To link a skill on a new machine, from the repository root:
+```bash
+git clone git@github.com:midden-lab/claude-skills.git
+cd claude-skills
+mkdir -p ~/.claude/skills
+for s in "$PWD"/skills/*; do
+  t=~/.claude/skills/$(basename "$s")
+  if [ -e "$t" ] || [ -L "$t" ]; then echo "skipped, already there: $t"; else ln -s "$s" "$t"; fi
+done
+```
 
-    ln -s "$PWD/skills/<name>" ~/.claude/skills/<name>
+The skills are linked, not copied, so an edit here takes effect in every project straight away. To remove one, delete its link in `~/.claude/skills/`.
 
-Before folding in someone else's skill, follow [ADOPTING.md](ADOPTING.md).
+`plan-tldr` needs Python 3. The skills are written for Claude Code and haven't been tried with other agents.
+
+## What's in the repository
+
+| Path | Contents |
+|---|---|
+| `skills/<name>/SKILL.md` | the skill: when to use it, then the steps |
+| `skills/<name>/references/` | detail that loads only when needed |
+| `skills/plan-tldr/scripts/` | the script that reads plan files |
+| [ADOPTING.md](ADOPTING.md) | how to fold in someone else's skill, and lessons so far |
+
+## Status
+
+This set is new. `security`, `skeptic` and `launch` were each tried once on real code, a plan or a live site, and the database rules in `migrate` were tested on throwaway databases. The current versions of the others haven't been used on real work yet, and neither has the whole flow from start to finish. Whether each skill starts by itself at the right moment hasn't been tested, so call them by name when it matters.
+
+## Changing a skill
+
+Keep it specific, checkable and short. Try it on real work, run `/skeptic` on it, and fix what goes wrong. To bring in an outside skill, follow [ADOPTING.md](ADOPTING.md).
 
 ## Credits
 
-`define`, `test-first`, `debug`, `security`, `migrate`, `skeptic`, `launch`, `quality-bar` and parts of `plan-architect` and `plan-executor` adapt ideas from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT, © 2025 Addy Osmani).
+`define`, `test-first`, `debug`, `security`, `migrate`, `skeptic`, `launch`, `quality-bar` and parts of `plan-architect` and `plan-executor` adapt ideas from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT, © 2025 Addy Osmani). This README follows the shape of that project's.
