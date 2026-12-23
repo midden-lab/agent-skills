@@ -38,7 +38,7 @@ On a live system only look, unless the user has agreed to more. Ask before anyth
 
 If the work was written in this conversation and is hard to undo, also start one new subagent. Skip this for a brief review. Give it the work, the requirements and any evidence against it. Leave out your reasoning, your findings and your opinion. Ask:
 
-> Find what is wrong with this. Assume the author is overconfident. Check claims against the code and quote your evidence. Don't summarize or praise. If you find nothing, say what you checked. Don't edit anything.
+> Find what is wrong with this. Assume the author is overconfident. Check claims against the code and quote your evidence. Don't summarize or praise. If you find nothing, say what you checked. Don't edit anything. Run things only on a disposable copy with outgoing calls blocked, and only look at live systems.
 
 ## 5. Doubt the findings too
 

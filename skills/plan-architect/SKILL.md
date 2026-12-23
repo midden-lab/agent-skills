@@ -82,7 +82,7 @@ tags: [relevant, tags]
 | `pending` | written, not started |
 | `in-progress` | at least one step done |
 | `blocked` | can't continue until something outside the plan changes; say what at the top |
-| `complete` | every step done |
+| `complete` | every step done, or closed by the user with the skipped steps listed at the top |
 | `shelved` | stopped on purpose, may return; say at the top why, when, and what would bring it back |
 | `superseded` | replaced; say at the top what replaced it |
 

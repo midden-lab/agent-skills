@@ -16,7 +16,7 @@ Write two to four questions someone will ask when this breaks, such as "Did last
 - Did each scheduled job run, and finish?
 - Who finds out when something fails, and how?
 
-Then check what answers each one today, by looking at real output. Say which environment it came from: a stopped development copy isn't an outage. Every signal you add must answer a question. Everything else is noise.
+Then check what answers each one today, by looking at real output. Say which environment it came from: a stopped development copy isn't an outage. Every signal you add must answer a question.
 
 ## 2. Use the smallest signal that answers it
 
@@ -50,6 +50,6 @@ For metrics, use labels with few possible values, such as the route pattern or t
 
 ## 5. Prove it
 
-Cause each failure on a test copy, then answer your questions using only the signals. **First block or fake every outgoing call,** because a test copy can still reach real services. If you may only look, trace each failure through the code instead, and say it wasn't tested. Send each alert once and confirm it reaches a person. Read the real log output and check for secrets.
+Cause each failure on a test copy, then answer your questions using only the signals. **First block or fake every outgoing call,** because a test copy can still reach real services. If you may only look, trace each failure through the code instead, and say it wasn't tested. Then allow only the alert channel, send each alert once, and confirm it reaches a person. Read the real log output and check for secrets.
 
 Report each question, what answers it now, and what still can't be answered.

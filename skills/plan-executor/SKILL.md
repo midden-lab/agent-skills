@@ -5,7 +5,7 @@ description: Execute implementation plans from the ./plans/ directory step by st
 
 # Plan Executor
 
-Build one plan step at a time, as written, and prove each one. If the repository documents its own plan conventions, such as `plans/README.md`, follow them too.
+Build one plan step at a time, as written, and prove each one. If the repository documents its own plan conventions, such as `plans/README.md`, they win over this file.
 
 **Ask with `AskUserQuestion` whenever you need a decision.** A question in plain text looks like a finished turn, and work stalls unnoticed. Give the context first, make each option say what will happen, and ask one decision at a time.
 
@@ -38,7 +38,7 @@ If the step deploys, or merges something that deploys, follow the `launch` skill
 - Run the command, or look at the result, that proves each criterion. "Should work" isn't evidence.
 - Meet `QUALITY.md` if there is one. Otherwise run the repository's tests, lint and build.
 - Check `git status` and `git diff`: only this step's files, its tests, docs it made wrong and the plan should have changed because of you.
-- **For a review step that changed code,** always start the fresh reviewer from part 4 of the `skeptic` skill, whatever conditions that part sets, then do part 5. Give it the diff, with the step and its criteria as the requirements. If the step involves security, also have the reviewer follow the Review part of `~/.claude/skills/security/SKILL.md`. Fix real findings, and tell the user about any you decline.
+- **For a review step that changed code,** always start the fresh reviewer from part 4 of the `skeptic` skill, whatever conditions that part sets, then do part 5. Give it the diff, with the step and its criteria as the requirements. If the step involves security, also have the reviewer follow the Review part of `~/.claude/skills/security/SKILL.md`. The reviewer only reports. You fix the real findings, and tell the user about any you decline.
 
 Tick what you proved, with the evidence on the same line: `- [x] Returns 401 when the token has expired (auth.test.ts, 14 passed)`. An unproven criterion means the step isn't done, so ask how to proceed.
 
@@ -46,9 +46,9 @@ Tick what you proved, with the evidence on the same line: `- [x] Returns 401 whe
 
 Add the step to `done_steps` (sorted, inline), set `steps_completed` to its length, and set `status` to `in-progress`, or to `complete` when every step is done. Before marking a plan complete, check its **Success** line if it has one.
 
-For a skipped step, leave its criteria unticked and add `Skipped by user, YYYY-MM-DD` under its title, then record it the same way. Set `blocked` only if the user agrees nothing can move.
+For a skipped step, leave its criteria unticked and add `Skipped by user, YYYY-MM-DD` under its title. Don't add it to `done_steps`: a skipped step isn't done. If only skipped steps remain, name them and ask whether to close the plan. If the user agrees, set `complete` and list them at the top of the plan. Set `blocked` only if the user agrees nothing can move.
 
-Apart from this, don't edit the plan. What it asks for is the user's decision.
+Apart from this and any record the repository's conventions ask for, such as an outcome note, don't edit the plan. What it asks for is the user's decision.
 
 ## 6. Report and continue
 

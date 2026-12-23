@@ -28,7 +28,7 @@ Get the user's agreement if anything outside this repository will depend on it.
 
 ## 3. Check the design
 
-- **Errors:** one shape everywhere, with a message for people and a fixed code that programs can test. If the project's errors have no code, follow the project, and suggest adding one everywhere instead of only here. Don't reveal internals: try a duplicate, an unknown ID and a bad value, and read what comes back. An unknown address must fail, not return the home page with a 200.
+- **Errors:** one shape everywhere, with a message for people and a fixed code that programs can test. If the project's errors have no code, follow the project, and suggest adding one everywhere instead of only here. Don't reveal internals: on a test copy, try a duplicate, an unknown ID and a bad value, and read what comes back. An unknown address must fail, not return the home page with a 200.
 - **Input:** check it once, where it enters, and refuse what you don't understand instead of guessing. Treat replies from other services as untrusted too.
 - **Output:** return only what callers need. Anything visible, including order and wording, will be relied on. List fields by name, so a new database column doesn't become public by accident.
 - **Lists:** set a maximum size and a fixed order, unless the list can't grow. If rows are added while people page through, continue from the last item, because page numbers repeat or skip rows.
