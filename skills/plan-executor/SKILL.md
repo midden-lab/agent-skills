@@ -36,7 +36,7 @@ If the step has `**Requires review:** true`, show its title, instructions and cr
 - Run the command, or look at the result, that proves each criterion. "Should work" isn't evidence.
 - Meet `QUALITY.md` if there is one. Otherwise run the repository's tests, lint and build.
 - Check `git status` and `git diff`: only this step's files, its tests and the plan should have changed because of you.
-- **For a review step that changed code,** start a fresh subagent. Give it the diff, the step and its criteria, without your reasoning, and ask it to find what's wrong, not to approve. Check each finding against the code yourself. Fix real ones, and tell the user about any you decline.
+- **For a review step that changed code,** start a fresh subagent. Give it the diff, the step and its criteria, without your reasoning, and ask it to find what's wrong, not to approve. If the step involves security, also have it follow the Review part of `~/.claude/skills/security/SKILL.md`. Check each finding against the code yourself. Fix real ones, and tell the user about any you decline.
 
 Tick what you proved, with the evidence on the same line: `- [x] Returns 401 when the token has expired (auth.test.ts, 14 passed)`. An unproven criterion means the step isn't done, so ask how to proceed.
 
