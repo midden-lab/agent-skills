@@ -12,6 +12,7 @@ Assume the work is wrong and look for where. Rereading it isn't a review: every 
 - "Review it": report only, and change nothing.
 - "Review it, then proceed": fix clear mistakes, tell the user what you changed, and carry on. Stop if a finding changes the goal, scope, cost or risk they agreed to.
 - "Brief": check only the claims that would hurt most if wrong.
+- Nobody asked, but the next step is hard to undo: report, and ask before changing the work.
 
 ## 1. Pin it down
 
