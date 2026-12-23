@@ -98,4 +98,4 @@ Set `**Requires review:** true` on steps that touch security, permissions, data 
 
 ## 4. Check it, then hand over
 
-Reread it as a newcomer. Every part of the goal needs a step, and every step needs proof. Cut what the executor would work out alone. Then give the user the path, the steps in one line each, the review steps and any `UNVERIFIED` items, and ask what to change. Don't start building.
+Reread it as a newcomer. Every part of the goal needs a step, and every step needs proof. Cut what the executor would work out alone. Then give the user the path, the steps in one line each, the review steps and any `UNVERIFIED` items, and ask what to change. If any step is hard to undo, offer a `skeptic` review first. Don't start building.

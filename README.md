@@ -7,6 +7,7 @@ Personal Claude Code skills used across all projects. Each folder in `skills/` i
     define -> plan-architect -> plan-executor -> plan-tldr (progress)
                       |           |-> test-first, debug (also work without a plan)
                       |-----------|-> security (design in plans, review of steps, or alone)
+                      |-----------|-> skeptic (try to prove it wrong, also alone)
                       |-> migrate (data changes and retiring things, also alone)
                                   |-> QUALITY.md, written by quality-bar
 
@@ -20,6 +21,7 @@ Personal Claude Code skills used across all projects. Each folder in `skills/` i
 | `debug` | find the cause before fixing | automatically or by name |
 | `security` | find how a design or code could be attacked | automatically or by name |
 | `migrate` | change stored data or retire something safely | automatically or by name |
+| `skeptic` | try to prove a plan, change or claim wrong | automatically or by name |
 | `quality-bar` | write a repository's `QUALITY.md` | by name only |
 | `code-mentor` | teach while you write the code | by name only |
 | `learning-path-creator` | build a study curriculum | by name only |
@@ -34,4 +36,4 @@ Before folding in someone else's skill, follow [ADOPTING.md](ADOPTING.md).
 
 ## Credits
 
-`define`, `test-first`, `debug`, `security`, `migrate`, `quality-bar` and parts of `plan-architect` and `plan-executor` adapt ideas from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT, © 2025 Addy Osmani).
+`define`, `test-first`, `debug`, `security`, `migrate`, `skeptic`, `quality-bar` and parts of `plan-architect` and `plan-executor` adapt ideas from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT, © 2025 Addy Osmani).

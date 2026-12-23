@@ -7,6 +7,7 @@ Those marked **tested** were reproduced on PostgreSQL 16 and 18, Django 6.1 and 
 - **A quick change can still stop the site.** `ALTER TABLE` waits for open transactions, and every later query waits behind it. A plain `SELECT` was blocked until an idle reader finished. Set `lock_timeout` (such as `2s`) and retry. **Tested.**
 - Creating an index blocks writes. On a table that matters, use `CREATE INDEX CONCURRENTLY`. It can't run inside a transaction, and a failed run leaves an invalid index to drop.
 - Add a constraint as `NOT VALID`, clean up the rows, then `VALIDATE CONSTRAINT` in a later migration.
+- Changing rows and then altering the same table in one transaction can fail with "pending trigger events". It depends on the data: it failed on a table with a foreign key when one row was updated twice, and passed when each row was updated once. Put cleanup and constraints in separate migrations. **Tested** (16 only).
 - Changing a column's type may rewrite the whole table under a lock. Use a new column and stages.
 
 ## Django
