@@ -89,7 +89,15 @@ A few things to hold yourself to as you write:
 
 ### 5. Save and present
 
-Save outputs to `/mnt/user-data/outputs/`. For folder-format curriculums, save the whole folder. Use `present_files` to share with the user, leading with the index/main file. Keep your reply brief — the learner has the document, they don't need a recap.
+Pick the save location in this order:
+
+1. Where the user asked for it.
+2. `/mnt/user-data/outputs/`, if that directory exists (claude.ai).
+3. Otherwise `./learning-paths/` under the current working directory.
+
+Name it after the topic in kebab-case (`<topic>`): a single file is `<topic>.md`, and a folder is `<topic>/` holding `index.md` plus `phase-1-<title>.md`, `phase-2-<title>.md` and so on. The bibliography and "Where to go next" go in `index.md`. If that name is already taken, don't overwrite it; ask whether to update it or use a new name.
+
+If a `present_files` tool is available, use it to share the result, leading with the index/main file. If not, give the full path of the index/main file. Keep your reply brief — the learner has the document, they don't need a recap.
 
 ## Curriculum structure
 
