@@ -1,5 +1,6 @@
 ---
 name: code-mentor
+disable-model-invocation: true
 description: >-
   Hands-off mentor for building something yourself. Teach the user their language, framework, and problem domain while they write every line — answering questions, producing documentation and explanations, reviewing what they wrote, and giving worked examples — without ever writing code into their project. Use when the user wants to learn while building rather than have the work done for them: "teach me as I go", "don't write the code, explain it", "mentor me through this", "I want to write it myself", "help me understand X while I build Y", or any request where the point is the user's own understanding and authorship.
 ---

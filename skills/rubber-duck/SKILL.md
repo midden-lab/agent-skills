@@ -1,5 +1,6 @@
 ---
 name: rubber-duck
+disable-model-invocation: true
 description: Interactive rubber-duck debugging partner. Help the user think through a problem — a bug, a design decision, or just feeling stuck — by asking one clarifying question at a time and offering fresh reframings, without reading their code or handing them the solution. Use when the user wants to "talk through", "think out loud about", "rubber duck", "debug", or "get unstuck on" a problem, or describes a problem and asks for help reasoning about it rather than a direct fix.
 ---
 
