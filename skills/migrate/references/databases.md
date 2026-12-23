@@ -1,6 +1,6 @@
 # Database traps
 
-Those marked **tested** were reproduced on PostgreSQL 18, Django 6.1 and SQLite 3.55 in December 2026. Check the others against the documentation for your version.
+Those marked **tested** were reproduced on PostgreSQL 16 and 18, Django 6.1 and SQLite 3.55 in December 2026. Check the others against the documentation for your version.
 
 ## PostgreSQL
 

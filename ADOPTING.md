@@ -20,6 +20,9 @@ Assume the draft is wrong and look for where.
 - Do any two rules contradict each other, or another skill, or a repository's own rules?
 - Does it fit a small project as well as a large one?
 - Which statements came from memory or from the source, and were never tested?
+- Does our description of the source match what it says? Check the quote.
+
+Then get a second reviewer who didn't write it, and check each of their findings against the code or a test. Reviewers are sometimes wrong too.
 
 Report the findings worst first, then what held up, then what is still unproven. Fix the real ones, and rerun whatever they touched.
 
@@ -27,4 +30,4 @@ Report the findings worst first, then what held up, then what is still unproven.
 
 - `test-first`: one line looked like enough, until the whole source was read.
 - `security`: trying it on real code found a gap that the source didn't cover.
-- `migrate`: the source calls any added column safe. A test showed that a Django column with `default=` breaks the previous version's inserts. The audit also found a check in our draft that could never pass.
+- `migrate`: tests showed that even adding an optional column can block every read, and that a Django column with `default=` breaks the previous version's inserts. Our own audit found a check that could never pass. A second reviewer then found that rerunning the copy late destroys data, that merging the stages defeats them, and that we had misquoted the source.

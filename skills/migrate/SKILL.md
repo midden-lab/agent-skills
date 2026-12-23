@@ -20,7 +20,7 @@ Then size it: how many rows, who reads them, and how much downtime is acceptable
 
 ## 2. Choose a route
 
-**One stop,** when downtime is acceptable and the data is small. Stop writes, back up, change, check, start. Rolling back means restoring the backup and losing anything written since. Tell the user that and get a yes.
+**One stop,** when downtime is acceptable and the data is small. Stop writes, back up, change, check, start. Rolling back means restoring the backup and losing anything written since. Tell the user that and get a yes. If the deploy rolls back automatically, turn that off for this release or make it restore the backup. Otherwise a failed deploy puts the old code on the new data.
 
 **In stages,** otherwise. To rename or replace a column:
 
@@ -28,11 +28,12 @@ Then size it: how many rows, who reads them, and how much downtime is acceptable
 |---|---|---|
 | 1 | Add the new column as optional. Write both, read the old | the version before |
 | 2 | Copy old values across, until no rows differ. Then read the new, still write both | release 1 |
-| 3 | Let the old column be empty, then stop using it in code | release 2 |
+| 3 | Let the old column be empty, and add the new one's constraints (required, unique). Stop using the old one in code | release 2 |
 | 4 | Drop the old column | release 3 |
 
-- **Start copying only when nothing from before release 1 is running.**
+- **Deploy each release separately.** Start the next only when the last one is live and you no longer need to go back past it. If migrations run at startup, several merged together all run at once, and rollback breaks.
 - **Until reads switch, the old column is the truth.** Copy every row that differs, not only the empty ones. A rollback can leave the new column filled but out of date.
+- **Never rerun the copy once release 3 is live.** It would overwrite new values with old or empty ones.
 - **Check before switching reads:** zero rows differ. **Check before dropping:** no row has a value only in the old column. Newer rows leave it empty, so they will differ by then.
 - **Drop last, alone, and only with the user's yes.** Reversing a drop brings back an empty column.
 
@@ -44,7 +45,7 @@ Never reuse a stored value with a new meaning. Old code reads it the old way, an
 
 ## 4. Write the migration
 
-- **Safe to run twice,** or guarded so it can't.
+- **Safe to run twice while its stage lasts,** or guarded so it can't.
 - **Small batches** for large tables, each committed, able to resume.
 - **Short waits for locks.** Even a quick change can queue behind an open transaction and block every read behind it.
 - **Counts printed:** rows before, changed and after. Decide beforehand what number would make you stop.
@@ -72,4 +73,4 @@ Remove on evidence that nothing uses it, not because a date has passed. Don't ad
 
 ## In a plan
 
-Each release is its own step or plan, with `Requires review: true`. Its criteria include the row comparison and the previous version working on the new schema. Say what would trigger the final drop, so half-finished migrations don't linger.
+Each release is its own step or plan, with `Requires review: true`. Its criteria include: the previous release is live and won't be rolled back, the row check passes, and the previous version works on the new schema. Say what would trigger the final drop, so half-finished migrations don't linger.
