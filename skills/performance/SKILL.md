@@ -24,7 +24,7 @@ With no other target, aim for these on a web page, for three visits out of four:
 
 Split the total into parts and follow the largest: network, server, database, browser. Profile that part. Don't start from a list of usual suspects.
 
-- **Database:** read the real plan with `EXPLAIN (ANALYZE, BUFFERS)`. **It runs the statement,** so wrap a write in a transaction and roll it back, on a test copy.
+- **Database:** read the real plan. In PostgreSQL that's `EXPLAIN (ANALYZE, BUFFERS)`. **It runs the statement,** so wrap a write in a transaction and roll it back, on a test copy. In SQLite, `EXPLAIN QUERY PLAN` shows the plan without running it, so time the query separately.
 - **Many small queries:** count the queries for one request. If the number grows with the rows, fetch them together.
 - **Everything slow at once:** look for something shared, such as connections, locks, memory or CPU.
 - **Page load:** check what is downloaded, how large it is, whether it's compressed and whether it's cached.

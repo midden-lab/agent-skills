@@ -23,7 +23,7 @@ If the step has `**Requires review:** true`, show its title, instructions and cr
 
 ## 3. Build it
 
-- Change only the files the step lists, plus tests it needs. Read them first.
+- Change only the files the step lists, plus tests it needs and docs it makes wrong. Read them first.
 - Check any `UNVERIFIED` claim before relying on it.
 - Use the `test-first` skill when behavior changes, the `debug` skill when something breaks, and the `docs` skill when the change makes existing docs wrong.
 - Write the simplest thing that meets the criteria. In a large step, get one piece working before the next.
@@ -37,7 +37,7 @@ If the step deploys, or merges something that deploys, follow the `launch` skill
 
 - Run the command, or look at the result, that proves each criterion. "Should work" isn't evidence.
 - Meet `QUALITY.md` if there is one. Otherwise run the repository's tests, lint and build.
-- Check `git status` and `git diff`: only this step's files, its tests and the plan should have changed because of you.
+- Check `git status` and `git diff`: only this step's files, its tests, docs it made wrong and the plan should have changed because of you.
 - **For a review step that changed code,** always start the fresh reviewer from part 4 of the `skeptic` skill, whatever conditions that part sets, then do part 5. Give it the diff, with the step and its criteria as the requirements. If the step involves security, also have the reviewer follow the Review part of `~/.claude/skills/security/SKILL.md`. Fix real findings, and tell the user about any you decline.
 
 Tick what you proved, with the evidence on the same line: `- [x] Returns 401 when the token has expired (auth.test.ts, 14 passed)`. An unproven criterion means the step isn't done, so ask how to proceed.

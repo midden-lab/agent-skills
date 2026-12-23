@@ -27,7 +27,7 @@ Get the user's agreement if anything outside this repository will depend on it.
 
 ## 3. Check the design
 
-- **Errors:** one shape everywhere, with a fixed code that programs can test and a message for people. Don't reveal internals. An unknown address must fail, not return the home page with a 200.
+- **Errors:** one shape everywhere, with a message for people and a fixed code that programs can test. If the project's shape has no code, keep the shape and add one beside the message. Don't reveal internals. An unknown address must fail, not return the home page with a 200.
 - **Input:** check it once, where it enters, and refuse what you don't understand instead of guessing. Treat replies from other services as untrusted too.
 - **Output:** return only what callers need. Anything visible, including order and wording, will be relied on. List fields by name, so a new database column doesn't become public by accident.
 - **Lists:** set a maximum size and a fixed order, unless the list can't grow. If rows are added while people page through, continue from the last item, because page numbers repeat or skip rows.
@@ -38,10 +38,11 @@ Get the user's agreement if anything outside this repository will depend on it.
 Networks fail after the work is done but before the reply arrives, so callers retry. For anything that charges, sends or creates:
 
 - The caller makes one key for each intended action and reuses it for every retry.
-- Save the key under a unique constraint **before** doing the work. Looking first and saving afterwards lets two requests through.
+- Save the key **before** doing the work, under a unique constraint that includes the caller, so nobody gets someone else's result. Looking first and saving afterwards lets two requests through.
+- Save the request, or a hash of it, with the key, and add the result when it's done.
 - Same key and same request: return the first result. Same key and a different request: refuse it.
 - Still running: say so. Don't start a second one.
-- A timeout or a crash halfway means "unknown", not "failed". Find out what happened before trying again, and make sure a key can't stay "running" forever.
+- A timeout or a crash halfway means "unknown", not "failed". Find out what happened before trying again. Never let a stuck key expire into a retry, because that repeats the action.
 - Keep keys for longer than anything could retry.
 
 If you don't support this, say in the contract that repeating the call isn't safe.

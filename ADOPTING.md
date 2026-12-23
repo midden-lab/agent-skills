@@ -27,4 +27,4 @@ Run the `skeptic` skill on the draft, and also ask:
 - `skeptic`: past reviews in our own sessions were a better source than the outside skill. Trying it on a real plan step found three defects, and doubting the first result corrected one of them.
 - `launch`: most of the source was checklists for large teams, so our own runbooks shaped it. Trying it on a real pull request showed that green checks can belong to a commit far behind the target branch.
 - `docs`: the source calls a doc current if it was edited after its code. On a real project, a doc that passed still named the wrong Node version, so ours checks the claims and uses dates only to pick where to look.
-- `observability`, `api-design`, `performance`: the sources assume a team, dashboards and an on-call rota. Ours start from who would notice, who calls it and who is waiting.
+- `observability`, `api-design`, `performance`: the sources are long and mostly suit larger systems. Ours start from who would notice, who calls it and who is waiting. A second reviewer found that our first rule for stuck repeat keys could have caused the double charge it was meant to prevent.
