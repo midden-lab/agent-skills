@@ -45,7 +45,9 @@ If the user names a specific plan, use that one regardless of status.
 
 ### 2. Determine the current step
 
-The current step is `steps_completed + 1`. Don't read a long plan whole: list its headings with line numbers (`grep -n '^#' <plan>`), then read from line 1 (the frontmatter) through the summary, any sections that apply to every step (decisions, constraints, ordering, risks), and the current step. If `steps_completed >= steps_total`, the plan is done — update status to `complete` and move to the next plan.
+The current step is the lowest number from 1 to `steps_total` that is not in `done_steps` (the user may name a different one). Don't read a long plan whole: list its headings with line numbers (`grep -n '^#' <plan>`), then read from line 1 (the frontmatter) through the summary, any sections that apply to every step (decisions, constraints, ordering, risks), and the current step. If every step is in `done_steps`, the plan is done — update status to `complete` and move to the next plan.
+
+**Plans without `done_steps`.** If `steps_completed` is 0, nothing is done. If it equals `steps_total`, everything is. Otherwise the count doesn't say *which* steps are done, so don't assume they are the first ones: check the plan's notes (banner, outcome or progress sections) and the codebase, then confirm the list with `AskUserQuestion` and add `done_steps` to the frontmatter before implementing.
 
 ### 3. Check for review gates
 
@@ -63,7 +65,7 @@ AskUserQuestion({
     multiSelect: false,
     options: [
       { label: "Proceed",       description: "Implement Step <N> as written in the plan." },
-      { label: "Skip this step", description: "Mark Step <N> as done without implementing it, and move to Step <N+1>." },
+      { label: "Skip this step", description: "Mark Step <N> as done without implementing it, and move to the next open step." },
       { label: "Discuss first",  description: "Hold off implementing — talk through the approach before any code changes." }
     ]
   }]
@@ -92,7 +94,8 @@ Report results to the user.
 ### 6. Update the plan frontmatter
 
 After a step is successfully implemented:
-- Increment `steps_completed` by 1
+- Add the step's number to `done_steps`, keeping the list sorted and inline (`[1, 6]`)
+- Set `steps_completed` to the length of `done_steps`
 - If this was the first step, set `status: in-progress`
 - If `steps_completed == steps_total`, set `status: complete`
 - Write the updated frontmatter back to the plan file
@@ -105,10 +108,10 @@ After completing a step, summarize what you did, then block for a decision with 
 AskUserQuestion({
   questions: [{
     header: "Next step",
-    question: "Step <N> (<title>) is complete. Continue to Step <N+1> (<next title>)?",
+    question: "Step <N> (<title>) is complete. Continue to Step <M> (<next title>)?",
     multiSelect: false,
     options: [
-      { label: "Continue",      description: "Implement Step <N+1> now." },
+      { label: "Continue",      description: "Implement Step <M> now." },
       { label: "Run remaining", description: "Work through all remaining steps without asking between them (review gates still stop for approval)." },
       { label: "Pause here",    description: "Stop after this step. Plan state is saved; resume later." }
     ]
@@ -116,6 +119,7 @@ AskUserQuestion({
 })
 ```
 
+- `<M>` is the next open step, which isn't always `<N+1>`.
 - If the next step has `**Requires review:** true`, say so in the `question` text so the user knows a gate is coming.
 - If `steps_completed == steps_total`, the plan is finished — don't prompt to continue. Report completion and, if other plans are pending, ask (via `AskUserQuestion`) whether to start the next one.
 
@@ -127,7 +131,7 @@ AskUserQuestion({
 
 2. **One step at a time.** Don't read ahead and pre-implement future steps. Each step may depend on user review of the previous one.
 
-3. **Don't modify plan content.** You update only the frontmatter fields (`status`, `steps_completed`). Never edit the plan body — that's the architect's domain.
+3. **Don't modify plan content.** You update only the frontmatter fields (`status`, `done_steps`, `steps_completed`). Never edit the plan body — that's the architect's domain.
 
 4. **Be transparent about what you changed.** After each step, give a brief summary: files created/modified, key decisions made within the plan's constraints, and anything surprising you encountered.
 

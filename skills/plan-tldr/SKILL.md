@@ -18,7 +18,7 @@ The script gives the facts, including each plan's `bar`. Use its bars and counts
 
 ## Decide what is still open
 
-`done` is a count, not a list: steps aren't always done in order. Read each plan's `banner`, `outcome` and `steps` to say which steps remain.
+Steps aren't always done in order. When a plan has `open_steps`, those are the numbers still open. When `open_steps` is null, the plan only records a count (`done`), so read its `banner`, `outcome` and `steps` to say which steps remain.
 
 - A step that was superseded, dropped or moved to another plan is **not** open. Leave it out of "Left".
 - If the banner doesn't settle it, open the plan file. Don't guess; write "see plan".

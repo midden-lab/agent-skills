@@ -46,6 +46,7 @@ title: "Human-readable title"
 status: pending
 priority: 1
 created: YYYY-MM-DD
+done_steps: []
 steps_completed: 0
 steps_total: <number>
 tags: [relevant, tags]
@@ -95,6 +96,8 @@ Describe the testing strategy: what kinds of tests, where they go, what to asser
 
 Any additional context, alternatives considered, or warnings about gotchas.
 ```
+
+`done_steps` lists the numbers of the finished steps, written inline (`[1, 6]`). Steps can finish out of order, so this list is the record; `steps_completed` is its length. Steps are numbered 1 to `steps_total`.
 
 ## Planning rules
 

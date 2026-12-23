@@ -40,14 +40,24 @@ def bar(done, total):
     return "▰" * filled + "▱" * (WIDTH - filled)
 
 
+def step_list(value, total):
+    """Numbers from an inline list such as "[1, 6]"; None if absent or invalid."""
+    m = re.fullmatch(r"\[([\d,\s]*)\](\s+#.*)?", value or "")
+    if not m:
+        return None
+    steps = sorted({int(n) for n in re.findall(r"\d+", m.group(1))})
+    return steps if all(1 <= n <= total for n in steps) else None
+
+
 def record(path, text, branch):
     parsed = parse(text)
     if not parsed:
         return None
     meta, body = parsed
     try:
-        done = int(meta["steps_completed"])
         total = int(meta["steps_total"])
+        done_steps = step_list(meta.get("done_steps"), total)
+        done = int(meta["steps_completed"]) if done_steps is None else len(done_steps)
     except (KeyError, ValueError):
         return None
     status = meta.get("status", "").replace("_", "-")
@@ -60,6 +70,8 @@ def record(path, text, branch):
         "status": status,
         "done": done,
         "total": total,
+        "open_steps": None if done_steps is None else
+                      [n for n in range(1, total + 1) if n not in done_steps],
         "bar": bar(done, total),
         "banner": "\n".join(l for l in head.splitlines() if l.startswith(">"))[:1500],
         "steps": re.findall(r"^#{2,3} (Step \d+.*)$", body, re.M),
