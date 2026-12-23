@@ -1,4 +1,4 @@
-# Claude Skills
+# Agent Skills
 
 **A small set of Claude Code skills for spec-driven development: agree what to build, write it down, build it in small steps, and prove each one.**
 
@@ -124,8 +124,8 @@ Something becomes its own skill when only some plans need it and it's useful wit
 ## Install
 
 ```bash
-git clone git@github.com:midden-lab/claude-skills.git
-cd claude-skills
+git clone git@github.com:midden-lab/agent-skills.git
+cd agent-skills
 mkdir -p ~/.claude/skills
 for s in "$PWD"/skills/*; do
   t=~/.claude/skills/$(basename "$s")
