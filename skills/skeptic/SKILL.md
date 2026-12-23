@@ -24,7 +24,7 @@ Pick out the claims it can't survive without, including the ones it never states
 
 ## 3. Try to break each one
 
-Use the strongest check available: run it on a disposable copy, then read the real code or live settings, then official documentation. Your memory isn't a check.
+Use the strongest check available: run it on a disposable copy with outgoing calls blocked or faked, then read the real code or live settings, then official documentation. Your memory isn't a check.
 
 - **Will it work as written?** Follow the steps in order. Does each file, function, flag and command exist and do what the text says? Could each acceptance check pass, and would it fail if the work were wrong?
 - **What does the safety net miss?** Would the tests, health check, backup or rollback notice the likeliest failure? Does the rollback share the fault?

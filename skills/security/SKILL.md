@@ -36,7 +36,7 @@ Ask the user before choosing any of these: a new login or permission model, a ne
 3. **Look for what's missing.** Compare similar routes. If four check ownership and the fifth doesn't, that's a finding.
 4. **Try to disprove each finding.** Look for a check elsewhere, a framework default, or a reason the path can't be reached. Drop what you disprove. Mark what you can't settle as unconfirmed, and say what would settle it.
 
-Test an attack only against a local or test copy, with made-up data. Never print a secret's value: give its file, line and kind.
+Test an attack only against a local or test copy, with made-up data and outgoing calls blocked or faked. Never print a secret's value: give its file, line and kind.
 
 | Severity | Meaning |
 |---|---|
