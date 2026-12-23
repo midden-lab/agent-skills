@@ -35,7 +35,7 @@ Activate when the user says any of:
 
 ### 1. Find the current task
 
-Scan `./plans/` for markdown files. Parse the YAML frontmatter of each. Select work using this priority:
+Scan `./plans/` for markdown files. Read only the YAML frontmatter of each (one shell command over all of them, stopping at the closing `---`); don't open plan bodies to choose. Select work using this priority:
 
 1. A plan with `status: in-progress` (resume where you left off)
 2. The `status: pending` plan with the lowest `priority` number
@@ -45,7 +45,7 @@ If the user names a specific plan, use that one regardless of status.
 
 ### 2. Determine the current step
 
-Read the plan file. The current step is `steps_completed + 1`. If `steps_completed >= steps_total`, the plan is done — update status to `complete` and move to the next plan.
+The current step is `steps_completed + 1`. Don't read a long plan whole: list its headings with line numbers (`grep -n '^#' <plan>`), then read from line 1 (the frontmatter) through the summary, any sections that apply to every step (decisions, constraints, ordering, risks), and the current step. If `steps_completed >= steps_total`, the plan is done — update status to `complete` and move to the next plan.
 
 ### 3. Check for review gates
 
@@ -135,7 +135,7 @@ AskUserQuestion({
 
 ## Status commands
 
-When the user asks for status, read all plan files and display a summary:
+When the user asks for status, read only the frontmatter of each plan file and display a summary:
 
 ```
 Plans:
