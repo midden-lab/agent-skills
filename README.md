@@ -49,9 +49,9 @@ Type `/` and the skill's name, or describe the work and let Claude choose. Namin
 ### An example
 
 1. **`/define` let people share a saved place with a friend.** Claude asks who it's for and what happens when a friendship ends, then restates the goal and waits for your yes.
-2. **`/plan-architect`** writes `plans/012-share-places.md`. It calls on `security` for the permissions and `migrate` for the new table, and marks those steps for review.
+2. **`/plan-architect`** writes a numbered plan, such as `plans/012-share-places.md`. It calls on `security` for the permissions and `migrate` for the new table, and marks those steps for review. The plan opens beside Claude, and isn't committed until you've reviewed it.
 3. **`/skeptic review the plan`** checks its claims against the code. It reports blockers first and changes nothing.
-4. **`/plan-executor`** builds step 1 with a failing test first, records the evidence, and asks before going on. At a review step it stops for you.
+4. **`/plan-executor`** builds step 1 with a failing test first, records the evidence, and asks before going on. At a review step it stops for you, and shows you the code changes in a popup before anything is committed.
 5. **`/launch`** checks the exact code going live and how to undo it. After the deploy, it checks that sharing really works.
 
 ## The skills
@@ -130,6 +130,67 @@ Something becomes its own skill when only some plans need it and it's useful wit
 - **Short on purpose.** A rule stays only if it changes what Claude does. Details that few tasks need are in `references/` and load only when needed.
 - **The project's own rules win.** If a repository has its own plan conventions or release runbook, the skills follow it.
 
+## Requirements
+
+| What | Why |
+|---|---|
+| [Claude Code](https://code.claude.com/docs) | runs the skills; they haven't been tried with other agents |
+| [herdr](https://herdr.dev) 0.8.0 or later | the terminal workspace that Claude Code runs in |
+| [herdr-annotate](https://github.com/plannotator/herdr-annotate), full version (not Lite, which can't show plans or diffs) | shows plans in a split and code changes in a popup, and sends your comments back to Claude |
+| Python 3 | runs `plan-tldr` |
+
+### Set up herdr-annotate
+
+Install the version that was reviewed for this repository:
+
+```bash
+herdr plugin install plannotator/herdr-annotate --ref fc658b97dba44a19057b00a9dd2d10a9147e6522
+```
+
+The install downloads two ready-made programs that run with your account's access, so read the changes before moving to a newer version.
+
+The skills open these by themselves:
+
+| What | Where | Why | Opened by |
+|---|---|---|---|
+| Plans | a split on the right | you can discuss the plan while you read it | `plan-architect` |
+| Code changes | a popup | there's more width, and you review before committing | `plan-executor` |
+
+To open them yourself with `Ctrl+B`, `D` and `Ctrl+B`, `Shift+V`, add this to `~/.config/herdr/config.toml`:
+
+```toml
+[[keys.command]]
+key = "prefix+d"
+type = "plugin_action"
+command = "annotate.open"
+description = "review plans and documents in this folder"
+
+[[keys.command]]
+key = "prefix+shift+v"
+type = "shell"
+description = "review uncommitted code changes in a popup"
+command = """
+REPO=$(git -C "${HERDR_ACTIVE_PANE_CWD:-$PWD}" rev-parse --show-toplevel) || {
+  "$HERDR_BIN_PATH" notification show "No git repository in this pane"; exit 1; }
+"$HERDR_BIN_PATH" plugin pane open --plugin annotate --entrypoint doc --placement popup \\
+  --width 90% --height 85% --focus --cwd "$REPO" \\
+  --env PLANNOTATOR_TUI_REVIEW=uncommitted --env PLANNOTATOR_TUI_REPO="$REPO" \\
+  --env PLANNOTATOR_TUI_DELIVER_TO="$HERDR_ACTIVE_PANE_ID"
+"""
+```
+
+and this, which sets where plans open, to `~/.config/plannotator-tui/config.toml`:
+
+```toml
+[herdr]
+placement = "split"
+split_direction = "right"
+```
+
+Then run `herdr config check` and `herdr server reload-config`.
+
+In either view, select text or lines and press `c` to comment, `E` to send your comments to Claude, and `q` to close. Comments are kept as plain text in `~/.plannotator`. To stop it also keeping a history of what you send, put `{"feedbackHistory": false}` in `~/.plannotator/config.json`.
+
 ## Install
 
 ```bash
@@ -143,8 +204,6 @@ done
 ```
 
 The skills are linked, not copied, so an edit here takes effect in every project straight away. To remove one, delete its link in `~/.claude/skills/`.
-
-`plan-tldr` needs Python 3. The skills are written for Claude Code and haven't been tried with other agents.
 
 ## What's in the repository
 

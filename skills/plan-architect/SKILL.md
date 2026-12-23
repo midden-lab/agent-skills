@@ -103,4 +103,20 @@ Set `**Requires review:** true` on steps that touch security, permissions, data 
 
 ## 4. Check it, then hand over
 
-Reread it as a newcomer. Every part of the goal needs a step, and every step needs proof. Cut what the executor would work out alone. Then give the user the path, the steps in one line each, the review steps and any `UNVERIFIED` items, and ask them to review the file and say what to change. Leave it uncommitted until they have. If any step is hard to undo, offer a `skeptic` review first. Don't start building.
+Reread it as a newcomer. Every part of the goal needs a step, and every step needs proof. Cut what the executor would work out alone. If any step is hard to undo, offer a `skeptic` review before the user's.
+
+**Open the plan beside this session.** Whenever you present a plan, or changes to one, for approval, open it in a split on the right with `herdr-annotate`:
+
+```bash
+PLAN="$PWD/plans/NNN-short-name.md"
+herdr plugin pane open --plugin annotate --entrypoint doc --placement split \
+  --direction right --target-pane "$HERDR_PANE_ID" --focus --cwd "$(dirname "$PLAN")" \
+  --env PLANNOTATOR_TUI_FILE="$PLAN" --env PLANNOTATOR_TUI_DELIVER_TO="$HERDR_PANE_ID"
+```
+
+- Open one plan at a time. If it's already open, say it changed and ask them to reload it.
+- If `HERDR_ENV` isn't `1` or the command fails, say why and give the full path instead. Don't install anything without asking.
+
+Then give the path, the steps in one line each, the review steps and any `UNVERIFIED` items. Ask the user to review the plan, and end your turn.
+
+Their comments arrive as a message headed `# Annotations on <file>`. Those are changes to make, not approval, and neither is closing the pane. Leave the plan uncommitted until they say they've reviewed it. Don't start building.

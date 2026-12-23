@@ -7,7 +7,7 @@ description: Execute implementation plans from the ./plans/ directory step by st
 
 Build one plan step at a time, as written, and prove each one. If the repository documents its own plan conventions, such as `plans/README.md`, they win over this file.
 
-**Ask with `AskUserQuestion` whenever you need a decision.** A question in plain text looks like a finished turn, and work stalls unnoticed. Give the context first, make each option say what will happen, and ask one decision at a time.
+**Ask with `AskUserQuestion` whenever you need a decision,** except while a diff is open (part 5). A question in plain text looks like a finished turn, and work stalls unnoticed. Give the context first, make each option say what will happen, and ask one decision at a time.
 
 ## 1. Pick the plan and step
 
@@ -42,7 +42,24 @@ If the step deploys, or merges something that deploys, follow the `launch` skill
 
 Tick what you proved, with the evidence on the same line: `- [x] Returns 401 when the token has expired (auth.test.ts, 14 passed)`. An unproven criterion means the step isn't done, so ask how to proceed.
 
-## 5. Record it
+## 5. Show the diff
+
+Open the uncommitted changes in a popup when a review step changed code, before any commit, or when the user asks to see them. Under **Run remaining**, also do it once the plan is finished.
+
+```bash
+REPO=$(git rev-parse --show-toplevel)
+herdr plugin pane open --plugin annotate --entrypoint doc --placement popup \
+  --width 90% --height 85% --focus --cwd "$REPO" \
+  --env PLANNOTATOR_TUI_REVIEW=uncommitted --env PLANNOTATOR_TUI_REPO="$REPO" \
+  --env PLANNOTATOR_TUI_DELIVER_TO="$HERDR_PANE_ID"
+```
+
+- **Don't use `AskUserQuestion` here.** The popup covers the question, and comments can't arrive while one is waiting. Say what changed, ask the user to review it, and end your turn.
+- Their comments arrive as your next message. Make those changes, then show the diff again. Neither comments nor closing the popup is approval: commit only when they say so.
+- For work already committed, replace `uncommitted` with `commit:<sha>` or `base:<branch>`.
+- If `HERDR_ENV` isn't `1` or the command fails, say why and suggest `/diff`. Don't install anything without asking.
+
+## 6. Record it
 
 Add the step to `done_steps` (sorted, inline), set `steps_completed` to its length, and set `status` to `in-progress`, or to `complete` when every step is done. Before marking a plan complete, check its **Success** line if it has one.
 
@@ -50,7 +67,7 @@ For a skipped step, leave its criteria unticked and add `Skipped by user, YYYY-M
 
 Apart from this and any record the repository's conventions ask for, such as an outcome note, don't edit the plan. What it asks for is the user's decision.
 
-## 6. Report and continue
+## 7. Report and continue
 
 Say what changed, the evidence, anything surprising, and what you noticed but didn't touch. Then ask: **Continue** with the next open step (name it, and say if it has a review gate), **Run remaining**, or **Pause here**. When the plan is finished, report that and ask before starting another.
 
