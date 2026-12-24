@@ -12,7 +12,7 @@ A plan's author can't see their own assumptions, so someone else checks them aga
 - **Short:** the plan has one or two steps, and none is marked `**Requires review:** true` or touches security, permissions, stored data, a public interface, deletion or deployment. Do part 2 yourself.
 - **Full:** everything else, or whenever you're unsure. Start one new subagent.
 
-Give the subagent the plan's path, the repository's path and the requirements the user agreed to. Leave out your reasoning, your doubts and anything you already suspect. Ask:
+Give the subagent the plan's path, the repository's path and the requirements the user agreed to. Leave out your reasoning, your doubts and anything you already suspect. To review only some steps, name them, and include the parts of the plan that apply to every step and any step they rely on. Ask:
 
 > Review this plan before a person sees it. Assume the author is overconfident. Read part 2 of `~/.claude/skills/plan-review/SKILL.md` and make every check in it against the code. Report only what would make someone build the wrong thing, get stuck, break something or believe a false result. Skip style, and anything the builder would settle correctly alone. Merge findings that share a cause. Only read: don't edit files, contact outside services other than official documentation, or start anything. For each finding give the step, the gap, your evidence as a file and line or a link, what would go wrong, and the smallest change to the plan. Mark it FACT if the evidence settles the fix, or DECISION if it changes scope, behavior, cost or risk. Put the worst first. Then list what you checked and found sound, and what you couldn't check.
 
@@ -26,7 +26,7 @@ Give the subagent the plan's path, the repository's path and the requirements th
 6. **Every choice.** Where could two careful builders do different things that a user would notice? Watch for "if needed", "if possible" and cases the plan doesn't mention.
 7. **Every proof.** For each acceptance check, name a broken version that would still pass. Is every part of the goal covered by a step, and every step by a check?
 
-If the plan changes stored data, also check it against `~/.claude/skills/migrate/SKILL.md`; for permissions or untrusted input, against the Design part of `~/.claude/skills/security/SKILL.md`. Check that it follows the repository's plan conventions, and that risky steps are marked for review.
+If the plan changes stored data, also check it against `~/.claude/skills/migrate/SKILL.md` and the traps in its `references/databases.md`; for permissions or untrusted input, against the Design part of `~/.claude/skills/security/SKILL.md`. Check that it follows the repository's plan conventions, and that risky steps are marked for review.
 
 ## 3. Settle the findings
 
@@ -35,7 +35,7 @@ Confirm each one yourself at the file and line given. Drop what you can't suppor
 - **FACT:** correct the plan. Keep each fix as short as the text around it.
 - **DECISION:** leave the plan's intent alone, and prepare a question with your recommendation. If you can't tell which it is, treat it as a decision.
 
-After a full review, recheck only the parts you changed. If the fixes add a step or change the approach, run one more full review. If that still finds serious gaps, tell the user the plan needs rethinking.
+**After changing a reviewed plan,** for whatever reason, recheck only what you changed. Run one more full review if the change adds a step, or a rule, status or behavior that the reviewer didn't see. The user's own answers can do that too. If the second review still finds serious gaps, don't run a third: tell the user the plan needs splitting or rethinking.
 
 ## 4. Hand it to the user
 
@@ -43,7 +43,7 @@ Before asking for their review, tell them:
 
 - **Reviewed by:** a fresh reviewer, or you alone
 - **Corrected:** one line each, saying what was wrong
-- **For you to decide:** each choice, with your recommendation
+- **For you to decide:** each choice, numbered, with your recommendation, so the user can answer them all in one message
 - **Not checked:** what couldn't be confirmed, and what would settle it
 
 A clean result is a good result, so don't pad it. This review never approves a plan or replaces the user's own.

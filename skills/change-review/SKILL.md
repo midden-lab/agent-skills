@@ -11,9 +11,9 @@ Passing tests show that the author's own checks pass. This review asks what thos
 
 - **Skip it** if no code, tests, configuration or dependencies changed.
 - **Short:** a small change that is easy to undo and doesn't touch security, permissions, stored data, a public interface, deletion, deployment, or how failures are noticed. Do part 2 yourself.
-- **Full:** everything else, or whenever you're unsure. Start one new subagent. Also run Claude Code's `/code-review` at medium effort for bugs, if it's available.
+- **Full:** everything else, or whenever you're unsure. Start one new subagent. Run Claude Code's `/code-review` as well only if the user asks: in our trial it nearly doubled the cost and mostly found the same things.
 
-**Prepare a disposable copy first,** so that breaking code on purpose can't touch the user's files. Put the exact change in it, and include new files. Work out how to run its tests safely: starting a project's own database or services can wake a worker that contacts real sites, so use a throwaway database with outgoing calls blocked or faked. Remove both afterwards.
+**Prepare a disposable copy first,** so that breaking code on purpose can't touch the user's files. Put the exact change in it, and include new files. Take out anything that records what earlier reviews found, such as outcome notes, so the reviewer looks for itself. Work out how to run its tests safely: starting a project's own database or services can wake a worker that contacts real sites, so use a throwaway database with outgoing calls blocked or faked. Remove both afterwards.
 
 Give the subagent the copy's path, how to see the change, how to run the tests, and the requirements: the plan step and its criteria, or what the user asked for. Leave out your reasoning and your doubts. Ask:
 

@@ -7,7 +7,7 @@ description: Write a short, precise implementation plan in ./plans/ for a featur
 
 Write plans that a capable engineer or agent can follow and the user can review in a few minutes. Say what must be true and what could go wrong. Leave out what the code already shows.
 
-If the repository documents its own plan conventions, such as `plans/README.md`, they win over this file.
+If the repository documents its own plan conventions, such as `plans/README.md`, they win over this file. A field here that they don't mention, such as `done_steps`, isn't a conflict: keep it.
 
 ## 1. Agree on the goal
 
@@ -105,7 +105,7 @@ Set `**Requires review:** true` on steps that touch security, permissions, data 
 
 Reread it as a newcomer. Every part of the goal needs a step, and every step needs proof. Cut what the executor would work out alone.
 
-**Then run the `plan-review` skill,** before the user sees the plan. Run it again if their comments change the approach or add a step.
+**Then run the `plan-review` skill,** before the user sees the plan. If the plan changes after that, part 3 of `plan-review` says whether to run it again.
 
 **Open the plan beside this session.** Whenever you present a plan, or changes to one, for approval, open it in a split on the right with `herdr-annotate`:
 

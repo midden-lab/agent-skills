@@ -5,8 +5,8 @@ description: Change behavior by writing a failing test before the code. Use when
 
 # Test First
 
-1. **Find how this repository tests:** the command for one test, the command for all, and where neighboring tests live. Don't assume a default.
-2. **Write the test and run it.** It must fail, and for the reason you expect. A test that passes straight away proves nothing. For a bug, the test reproduces the bug.
+1. **Find how this repository tests:** the command for one test, the command for all, and where neighboring tests live. Don't assume a default. If they need a database or service, check what else starting it would wake up, such as a worker that contacts real sites.
+2. **Write the test and run it.** It must fail, and for the reason you expect. A test that passes straight away proves nothing, and neither does one that fails on a missing file or a crash in its own setup. If the code doesn't exist yet, add an empty version first, so that each test fails on the result it checks. For a bug, the test reproduces the bug.
 3. **Write the least code that makes it pass.**
 4. **Tidy up,** then run the related tests again. Run the full suite before calling the work finished, or say why you didn't.
 

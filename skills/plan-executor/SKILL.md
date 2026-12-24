@@ -5,9 +5,9 @@ description: Execute implementation plans from the ./plans/ directory step by st
 
 # Plan Executor
 
-Build one plan step at a time, as written, and prove each one. If the repository documents its own plan conventions, such as `plans/README.md`, they win over this file.
+Build one plan step at a time, as written, and prove each one. If the repository documents its own plan conventions, such as `plans/README.md`, they win over this file. A field here that they don't mention, such as `done_steps`, isn't a conflict: keep it.
 
-**Ask with `AskUserQuestion` whenever you need a decision,** except while a diff is open (part 5). A question in plain text looks like a finished turn, and work stalls unnoticed. Give the context first, make each option say what will happen, and ask one decision at a time.
+**Ask with `AskUserQuestion` whenever you need a decision,** except while a diff or plan is open for review (part 6). Then list the choices in your message, numbered, with your recommendations. A question in plain text looks like a finished turn, and work stalls unnoticed. Give the context first, make each option say what will happen, and ask one decision at a time unless they're small and separate.
 
 ## 1. Pick the plan and step
 
@@ -25,6 +25,7 @@ If the step has `**Requires review:** true`, show its title, instructions and cr
 
 - Change only the files the step lists, plus tests it needs and docs it makes wrong. Read them first.
 - Check any `UNVERIFIED` claim before relying on it.
+- **Before starting the project's database or services,** find out what else would wake up. A background worker may start contacting real sites. If you can't rule it out, use a throwaway database on another port, and remove it afterwards.
 - Use the `test-first` skill when behavior changes, the `debug` skill when something breaks, and the `docs` skill when the change makes existing docs wrong.
 - Write the simplest thing that meets the criteria. In a large step, get one piece working before the next.
 - Leave unrelated problems alone, and list them as "Noticed, not touched".
@@ -42,9 +43,17 @@ If the step deploys, or merges something that deploys, follow the `launch` skill
 
 Tick what you proved, with the evidence on the same line: `- [x] Returns 401 when the token has expired (auth.test.ts, 14 passed)`. An unproven criterion means the step isn't done, so ask how to proceed.
 
-## 5. Show the diff
+## 5. Record it
 
-Open the uncommitted changes in a popup when a review step changed code, before any commit, or when the user asks to see them. Under **Run remaining**, also do it once the plan is finished.
+Add the step to `done_steps` (sorted, inline), set `steps_completed` to its length, and set `status` to `in-progress`, or to `complete` when every step is done. Before marking a plan complete, check its **Success** line if it has one.
+
+For a skipped step, leave its criteria unticked and add `Skipped by user, YYYY-MM-DD` under its title. Don't add it to `done_steps`: a skipped step isn't done. If only skipped steps remain, name them and ask whether to close the plan. If the user agrees, set `complete` and list them at the top of the plan. Set `blocked` only if the user agrees nothing can move.
+
+Apart from this and any record the repository's conventions ask for, such as an outcome note, don't edit the plan. What it asks for is the user's decision.
+
+## 6. Show the diff
+
+Record first, so the user reviews the plan's changes along with the code. Then open the uncommitted changes in a popup when a review step changed code, before any commit, or when the user asks to see them. Under **Run remaining**, also do it once the plan is finished.
 
 ```bash
 REPO=$(git rev-parse --show-toplevel)
@@ -55,17 +64,9 @@ herdr plugin pane open --plugin annotate --entrypoint doc --placement popup \
 ```
 
 - **Don't use `AskUserQuestion` here.** The popup covers the question, and comments can't arrive while one is waiting. Say what changed, ask the user to review it, and end your turn.
-- Their comments arrive as your next message. Make those changes, then show the diff again. Neither comments nor closing the popup is approval: commit only when they say so.
+- Their comments arrive as your next message. Make those changes, correct the record if they affect it, then show the diff again. Neither comments nor closing the popup is approval: commit only when they say so.
 - For work already committed, replace `uncommitted` with `commit:<sha>` or `base:<branch>`.
 - If `HERDR_ENV` isn't `1` or the command fails, say why and suggest `/diff`. Don't install anything without asking.
-
-## 6. Record it
-
-Add the step to `done_steps` (sorted, inline), set `steps_completed` to its length, and set `status` to `in-progress`, or to `complete` when every step is done. Before marking a plan complete, check its **Success** line if it has one.
-
-For a skipped step, leave its criteria unticked and add `Skipped by user, YYYY-MM-DD` under its title. Don't add it to `done_steps`: a skipped step isn't done. If only skipped steps remain, name them and ask whether to close the plan. If the user agrees, set `complete` and list them at the top of the plan. Set `blocked` only if the user agrees nothing can move.
-
-Apart from this and any record the repository's conventions ask for, such as an outcome note, don't edit the plan. What it asks for is the user's decision.
 
 ## 7. Report and continue
 
