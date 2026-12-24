@@ -1,6 +1,6 @@
 ---
 name: skeptic
-description: Try to prove a plan, change, decision or report wrong before relying on it, by checking its claims against the code and running what can be run. Use when the user asks for a skeptic review or audit, to red-team, stress-test or poke holes in something, or what gaps or mistakes it has, and before a step that is hard to undo. For bugs in a diff, use code-review instead. For the routine check of a plan in ./plans before the user reads it, use plan-review.
+description: Try to prove a plan, change, decision or report wrong before relying on it, by checking its claims against the code and running what can be run. Use when the user asks for a skeptic review or audit, to red-team, stress-test or poke holes in something, or what gaps or mistakes it has, and before a step that is hard to undo. For a finished code change, use change-review instead. For the routine check of a plan in ./plans before the user reads it, use plan-review.
 ---
 
 # Skeptic

@@ -10,11 +10,11 @@ Coding agents tend to take the shortest path. They guess at unclear requests, sk
  │  Agree  │ ──▶ │   Write   │ ─▶ │ One step  │ ─▶ │ Evidence, │ ─▶ │ Go or     │
  │ on what │     │  the spec │    │ at a time │    │  review   │    │ no-go     │
  └─────────┘     └───────────┘    └───────────┘    └───────────┘    └───────────┘
-   define        plan-architect   plan-executor      skeptic           launch
-                 api-design       test-first         security          observability
-                 security         debug              performance
-                 migrate          docs               QUALITY.md
-                 plan-review
+   define        plan-architect   plan-executor    change-review       launch
+                 api-design       test-first         skeptic           observability
+                 security         debug              security
+                 migrate          docs               performance
+                 plan-review                         QUALITY.md
 ```
 
 ## How this is spec-driven
@@ -45,7 +45,8 @@ Type `/` and the skill's name, or describe the work and let Claude choose. Namin
 | Building it | `/plan-executor` | One step at a time, each one proved |
 | Checking progress | `/plan-tldr` | Every unfinished plan on one screen |
 | Checking a plan for gaps | `/plan-review` | Someone other than the author checks it against the code |
-| Checking a decision, change or claim | `/skeptic` | Assume it's wrong and look for where |
+| Checking a code change | `/change-review` | Try to break the code and its tests |
+| Checking a decision or a claim | `/skeptic` | Assume it's wrong and look for where |
 | Going live | `/launch` | A green pipeline isn't proof |
 
 ### An example
@@ -53,7 +54,7 @@ Type `/` and the skill's name, or describe the work and let Claude choose. Namin
 1. **`/define` let people share a saved place with a friend.** Claude asks who it's for and what happens when a friendship ends, then restates the goal and waits for your yes.
 2. **`/plan-architect`** writes a numbered plan, such as `plans/012-share-places.md`. It calls on `security` for the permissions and `migrate` for the new table, and marks those steps for review. The plan opens beside Claude, and isn't committed until you've reviewed it.
 3. **`/plan-review`** runs by itself before you see the plan. A fresh reviewer checks it against the code. Claude corrects wrong facts, tells you what it changed, and leaves the real choices to you.
-4. **`/plan-executor`** builds step 1 with a failing test first, records the evidence, and asks before going on. At a review step it stops for you, and shows you the code changes in a popup before anything is committed.
+4. **`/plan-executor`** builds step 1 with a failing test first, runs `/change-review` on the result, records the evidence, and asks before going on. At a review step it stops for you, and shows you the code changes in a popup before anything is committed.
 5. **`/launch`** checks the exact code going live and how to undo it. After the deploy, it checks that sharing really works.
 
 ## The skills
@@ -88,6 +89,7 @@ Type `/` and the skill's name, or describe the work and let Claude choose. Namin
 
 | Skill | What it does | Use it when |
 |---|---|---|
+| [change-review](skills/change-review/SKILL.md) | Checks a change against what was asked, and breaks it on purpose to test its tests | Code is finished but not committed, or a dependency is updated |
 | [skeptic](skills/skeptic/SKILL.md) | Tries to prove a plan, change or report wrong | You're about to rely on it, or it's hard to undo |
 | [security](skills/security/SKILL.md) | Finds how a design or code could be attacked | It involves sign-in, permissions, uploads, secrets or personal data |
 | [performance](skills/performance/SKILL.md) | Measures, changes one thing, and keeps only what helps | Something is slow, or has a speed target |
@@ -118,7 +120,7 @@ define ──▶ plan-architect ──▶ plan-executor ──▶ launch
                 ├─ api-design      ├─ test-first      ├─ migrate
                 ├─ security        ├─ debug           └─ observability
                 ├─ migrate         ├─ docs
-                ├─ observability   ├─ skeptic, security (review steps)
+                ├─ observability   ├─ change-review (every code step)
                 ├─ performance     └─ QUALITY.md (from quality-bar)
                 ├─ docs (decisions)
                 └─ plan-review (every plan)
@@ -219,7 +221,7 @@ The skills are linked, not copied, so an edit here takes effect in every project
 
 ## Status
 
-This set is new. Earlier versions of `security` and `launch` were each tried once on real code or a live site. `skeptic` has been used twice on real plans, the second time with three separate reviewers. `api-design`, `docs`, `observability` and `performance` were each followed once, for review only, by a session that didn't write them, and corrected from its feedback. In `migrate`, the rules marked **Tested** were run on throwaway databases; check the rest before relying on them. Most skills were edited after their trial, and the current text hasn't been rerun. The others haven't been used on real work yet, and neither has the whole flow from start to finish. Whether each skill starts by itself at the right moment hasn't been tested, so call them by name when it matters.
+This set is new. Earlier versions of `security` and `launch` were each tried once on real code or a live site. `skeptic` has been used twice on real plans, the second time with three separate reviewers. `plan-review` and `change-review` were tested on earlier work whose problems we already knew; the results are in [ADOPTING.md](ADOPTING.md). `api-design`, `docs`, `observability` and `performance` were each followed once, for review only, by a session that didn't write them, and corrected from its feedback. In `migrate`, the rules marked **Tested** were run on throwaway databases; check the rest before relying on them. Most skills were edited after their trial, and the current text hasn't been rerun. The others haven't been used on real work yet, and neither has the whole flow from start to finish. Whether each skill starts by itself at the right moment hasn't been tested, so call them by name when it matters.
 
 ## Changing a skill
 
@@ -227,4 +229,4 @@ Keep it specific, checkable and short. Try it on real work, run `/skeptic` on it
 
 ## Credits
 
-`define`, `test-first`, `debug`, `security`, `migrate`, `skeptic`, `launch`, `api-design`, `docs`, `observability`, `performance`, `quality-bar` and parts of `plan-architect` and `plan-executor` adapt ideas from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT, © 2025 Addy Osmani). This README follows the shape of that project's.
+`define`, `test-first`, `debug`, `security`, `migrate`, `skeptic`, `change-review`, `launch`, `api-design`, `docs`, `observability`, `performance`, `quality-bar` and parts of `plan-architect` and `plan-executor` adapt ideas from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT, © 2025 Addy Osmani). This README follows the shape of that project's.
