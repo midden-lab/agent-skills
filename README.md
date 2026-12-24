@@ -14,6 +14,7 @@ Coding agents tend to take the shortest path. They guess at unclear requests, sk
                  api-design       test-first         security          observability
                  security         debug              performance
                  migrate          docs               QUALITY.md
+                 plan-review
 ```
 
 ## How this is spec-driven
@@ -43,14 +44,15 @@ Type `/` and the skill's name, or describe the work and let Claude choose. Namin
 | Planning it | `/plan-architect` | Short plans, with the riskiest part first |
 | Building it | `/plan-executor` | One step at a time, each one proved |
 | Checking progress | `/plan-tldr` | Every unfinished plan on one screen |
-| Checking a plan or a claim | `/skeptic` | Assume it's wrong and look for where |
+| Checking a plan for gaps | `/plan-review` | Someone other than the author checks it against the code |
+| Checking a decision, change or claim | `/skeptic` | Assume it's wrong and look for where |
 | Going live | `/launch` | A green pipeline isn't proof |
 
 ### An example
 
 1. **`/define` let people share a saved place with a friend.** Claude asks who it's for and what happens when a friendship ends, then restates the goal and waits for your yes.
 2. **`/plan-architect`** writes a numbered plan, such as `plans/012-share-places.md`. It calls on `security` for the permissions and `migrate` for the new table, and marks those steps for review. The plan opens beside Claude, and isn't committed until you've reviewed it.
-3. **`/skeptic review the plan`** checks its claims against the code. It reports blockers first and changes nothing.
+3. **`/plan-review`** runs by itself before you see the plan. A fresh reviewer checks it against the code. Claude corrects wrong facts, tells you what it changed, and leaves the real choices to you.
 4. **`/plan-executor`** builds step 1 with a failing test first, records the evidence, and asks before going on. At a review step it stops for you, and shows you the code changes in a popup before anything is committed.
 5. **`/launch`** checks the exact code going live and how to undo it. After the deploy, it checks that sharing really works.
 
@@ -68,6 +70,7 @@ Type `/` and the skill's name, or describe the work and let Claude choose. Namin
 | Skill | What it does | Use it when |
 |---|---|---|
 | [plan-architect](skills/plan-architect/SKILL.md) | Writes the plan and brings in specialist skills | The work needs more than one step |
+| [plan-review](skills/plan-review/SKILL.md) | Finds what a plan gets wrong or leaves out, before you read it | A plan is written or has changed a lot |
 | [api-design](skills/api-design/SKILL.md) | Designs an interface that's hard to misuse and doesn't break its callers | Other code will depend on it |
 | [migrate](skills/migrate/SKILL.md) | Changes stored data or retires something without breaking the running version | A column, table, endpoint or service changes or goes away |
 | [plan-tldr](skills/plan-tldr/SKILL.md) | Shows unfinished plans and what's left | You want to know where things stand |
@@ -118,7 +121,7 @@ define ──▶ plan-architect ──▶ plan-executor ──▶ launch
                 ├─ observability   ├─ skeptic, security (review steps)
                 ├─ performance     └─ QUALITY.md (from quality-bar)
                 ├─ docs (decisions)
-                └─ skeptic
+                └─ plan-review (every plan)
 ```
 
 Something becomes its own skill when only some plans need it and it's useful without a plan. That keeps the two coordinators short.
