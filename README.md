@@ -140,9 +140,16 @@ Something becomes its own skill when only some plans need it and it's useful wit
 | What | Why |
 |---|---|
 | [Claude Code](https://code.claude.com/docs) | runs the skills; they haven't been tried with other agents |
-| [herdr](https://herdr.dev) 0.8.0 or later | the terminal workspace that Claude Code runs in |
-| [herdr-annotate](https://github.com/plannotator/herdr-annotate), full version (not Lite, which can't show plans or diffs) | shows plans in a split and code changes in a popup, and sends your comments back to Claude |
 | Python 3 | runs `plan-tldr` |
+
+### Optional
+
+| What | Why |
+|---|---|
+| [herdr](https://herdr.dev) 0.8.0 or later | a terminal workspace for running Claude Code |
+| [herdr-annotate](https://github.com/plannotator/herdr-annotate), full version (not Lite, which can't show plans or diffs) | shows plans in a split and code changes in a popup, and sends your comments back to Claude |
+
+Without them, `plan-architect` gives you the plan's path and `plan-executor` points you to the diff instead.
 
 ### Set up herdr-annotate
 
@@ -229,4 +236,8 @@ Keep it specific, checkable and short. Try it on real work, run `/skeptic` on it
 
 ## Credits
 
-`define`, `test-first`, `debug`, `security`, `migrate`, `skeptic`, `change-review`, `launch`, `api-design`, `docs`, `observability`, `performance`, `quality-bar` and parts of `plan-architect` and `plan-executor` adapt ideas from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT, © 2025 Addy Osmani). This README follows the shape of that project's.
+`define`, `test-first`, `debug`, `security`, `migrate`, `skeptic`, `change-review`, `launch`, `api-design`, `docs`, `observability`, `performance`, `quality-bar` and parts of `plan-architect` and `plan-executor` adapt ideas from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT, © 2025 Addy Osmani). This README follows the shape of that project's. The upstream license is in [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
+
+## License
+
+MIT; see [LICENSE](LICENSE).

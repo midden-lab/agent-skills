@@ -66,7 +66,7 @@ herdr plugin pane open --plugin annotate --entrypoint doc --placement popup \
 - **Don't use `AskUserQuestion` here.** The popup covers the question, and comments can't arrive while one is waiting. Say what changed, ask the user to review it, and end your turn.
 - Their comments arrive as your next message. Make those changes, correct the record if they affect it, then show the diff again. Neither comments nor closing the popup is approval: commit only when they say so.
 - For work already committed, replace `uncommitted` with `commit:<sha>` or `base:<branch>`.
-- If `HERDR_ENV` isn't `1` or the command fails, say why and suggest `/diff`. Don't install anything without asking.
+- If `HERDR_ENV` isn't `1` or the command fails, say why and suggest `/diff` or `git diff`. Don't install anything without asking.
 
 ## 7. Report and continue
 
